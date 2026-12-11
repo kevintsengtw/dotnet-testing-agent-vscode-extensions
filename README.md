@@ -12,9 +12,19 @@
 - **Codex Agent 設定**：可針對單一 Agent 調整模型與推理強度；Full 與 Lite 的設定各自保留。
 - **工作區檔案保護**：保留使用者自訂檔案與既有設定，部署失敗時復原原有內容。
 
-## 最新版本：v0.8.6
+## 最新版本：v0.8.7
 
-下載 [v0.8.6 Release](https://github.com/kevintsengtw/dotnet-testing-agent-vscode-extensions/releases/tag/v0.8.6) 中的 `dotnet-testing-agent-0.8.6.vsix`。完整步驟請見 [v0.8.6 安裝與升級指南](docs/v0.8.6.md)，變更紀錄請見 [CHANGELOG](CHANGELOG.md)。
+下載 [v0.8.7 Release](https://github.com/kevintsengtw/dotnet-testing-agent-vscode-extensions/releases/tag/v0.8.7) 中的 `dotnet-testing-agent-0.8.7.vsix`。安裝與升級步驟見 [v0.8.7 安裝指南](docs/v0.8.7.md)。
+
+## v0.8.7：Codex Lite 更新與相容性修正
+
+內建 Codex Lite 已更新至 v1.2.5，Author 和 Verifier 的來源預設為 `gpt-6.2-sol / medium`。Codex Full／Lite 的 Agent 選單新增 GPT-6.2 Astra 和 GPT-6.2 Sol，預選 GPT-6.2 Sol，並保留 `gpt-5.6-sol`。更新通知和「升級安裝」採用相同的來源相容性判定。Codex Full 維持 v1.3.1。參見 [v0.8.7 安裝與升級指南](docs/v0.8.7.md)。
+
+升級合併設定檔時，檔案短暫忙碌會在原交易內重試。若仍失敗，可在輸出面板查看原因與回復結果。
+
+Windows 環境診斷也能找到裝在使用者預設 npm 目錄的 Codex CLI。使用其他安裝位置時，請確認 VS Code 啟動時的 PATH 包含指令所在目錄，再執行環境診斷。
+
+若 Codex Lite 無法還原套件，請查看 [NuGet 預檢排查](samples/guides/troubleshooting.md#codex-lite-nuget-預檢失敗)。
 
 ## v0.8.6：Lite 更新、模型選單與部署修正
 
@@ -88,7 +98,7 @@ v0.8.2 修正舊版移轉工作區解除安裝 Full 模式後，中央部署 man
 | Claude Full | `v1.7.3` |
 | Claude Lite | `v1.2.0` |
 | Codex Full | `v1.3.1` |
-| Codex Lite | `v1.2.4` |
+| Codex Lite | `v1.2.5` |
 | Shared Skills | `v2.4.5` |
 | unit-test-scenarios | `d0050198` 精確 commit |
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.7] - 2026-12-11
+
+- Codex Lite 內建離線來源更新至 v1.2.5，固定 commit `c5c8dd81014a5b216d93db13771c9124755bdf6a`。Author 與 Verifier 的來源預設為 `gpt-6.2-sol / medium`，用量報告支援 GPT-6.2 Sol 與 GPT-6.2 Astra 的 Standard credit 換算。
+- 納入 Codex Lite v1.2.5 的 Windows .NET 子程序、Driver 派遣及用量報告修正。
+- Codex Full／Lite 的 Agent 模型選單新增 GPT-6.2 Astra 和 GPT-6.2 Sol，並預選 `gpt-6.2-sol`。已套用的設定與 `gpt-5.6-sol` 選項繼續保留。
+- 更新通知和「升級安裝」共用來源相容性判定。線上新版尚未受目前 Extension 支援時，面板說明原因，仍可選擇相容且較新的內建版本。
+- 升級合併設定檔時，檔案短暫無法替換會在原交易內重試。操作仍失敗時，輸出會記錄錯誤原因。
+- 修正環境診斷將 Node.js 或 CLI 指令失敗誤判為工作區需修復的問題。若命令輸出無法辨識，診斷會顯示失敗的指令及結束代碼。
+- Windows 環境診斷可找到裝在使用者預設 npm 目錄的 Codex CLI，即使 VS Code 啟動時的 PATH 未包含該目錄。
+- 補上 Codex Lite NuGet 預檢排查，說明工作區共用快取及本機離線套件來源。
+
 ## [0.8.6] - 2026-11-06
 
 - Codex Lite 來源與內建離線快照同步至 v1.2.4，固定 commit `e720870d88cd559c1c5b0eb66946ddde5ee3ad26`，包含交接、情境報告、NuGet 診斷與 `gpt-6.1-terra` credit 試算。
