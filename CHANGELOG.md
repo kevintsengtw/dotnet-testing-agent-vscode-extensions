@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.8] - 2026-12-15
+
+- Codex Lite 內建離線來源更新至 v1.2.6，固定 commit `b72f6ff802dd596373385a8a70ade4b9ff1f9532`。安裝新版工具包後，可在 Codex Lite 面板升級既有工作區。
+- Codex Full／Lite 的 Agent 模型選單新增 GPT-6.3 Astra（`gpt-6.3-astra`）。Codex Lite 用量報告每百萬 token 的 Standard 費率為未快取輸入 200、快取輸入 10、輸出 1,000 credits。服務模式缺漏時會標示為 Standard 前提試算。
+- Codex Full 內建來源為 v1.3.1。Codex Lite Author 與 Verifier 來源預設為 `gpt-6.2-sol / medium`，Agent 模型選單仍提供 GPT-5.6 Sol。
+
 ## [0.8.7] - 2026-12-11
 
 - Codex Lite 內建離線來源更新至 v1.2.5，固定 commit `c5c8dd81014a5b216d93db13771c9124755bdf6a`。Author 與 Verifier 的來源預設為 `gpt-6.2-sol / medium`，用量報告支援 GPT-6.2 Sol 與 GPT-6.2 Astra 的 Standard credit 換算。

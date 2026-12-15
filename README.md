@@ -12,9 +12,13 @@
 - **Codex Agent 設定**：可針對單一 Agent 調整模型與推理強度；Full 與 Lite 的設定各自保留。
 - **工作區檔案保護**：保留使用者自訂檔案與既有設定，部署失敗時復原原有內容。
 
-## 最新版本：v0.8.7
+## 最新版本：v0.8.8
 
-下載 [v0.8.7 Release](https://github.com/kevintsengtw/dotnet-testing-agent-vscode-extensions/releases/tag/v0.8.7) 中的 `dotnet-testing-agent-0.8.7.vsix`。安裝與升級步驟見 [v0.8.7 安裝指南](docs/v0.8.7.md)。
+下載 [v0.8.8 Release](https://github.com/kevintsengtw/dotnet-testing-agent-vscode-extensions/releases/tag/v0.8.8) 中的 `dotnet-testing-agent-0.8.8.vsix`。安裝與升級步驟見 [v0.8.8 安裝指南](docs/v0.8.8.md)。
+
+## v0.8.8：Codex Lite 更新與 GPT-6.3 Astra
+
+內建 Codex Lite 更新至 v1.2.6，支援 GPT-6.3 Astra 的 Standard credits 用量換算。Codex Full／Lite 的 Agent 模型選單可選 GPT-6.3 Astra。Codex Full 內建來源為 v1.3.1，Codex Lite Author 和 Verifier 的來源預設為 GPT-6.2 Sol／Medium。
 
 ## v0.8.7：Codex Lite 更新與相容性修正
 
@@ -98,7 +102,7 @@ v0.8.2 修正舊版移轉工作區解除安裝 Full 模式後，中央部署 man
 | Claude Full | `v1.7.3` |
 | Claude Lite | `v1.2.0` |
 | Codex Full | `v1.3.1` |
-| Codex Lite | `v1.2.5` |
+| Codex Lite | `v1.2.6` |
 | Shared Skills | `v2.4.5` |
 | unit-test-scenarios | `d0050198` 精確 commit |
 
