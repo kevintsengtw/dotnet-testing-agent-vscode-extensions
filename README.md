@@ -95,7 +95,7 @@ Codex Full 的 Agents 區塊依序為 Unit、Integration、Aspire、TUnit；Full
 
 v0.8.2 修正舊版移轉工作區解除安裝 Full 模式後，中央部署 manifest 被誤判為無效、無法重新安裝的問題。歷史移轉紀錄不再被當成目前已安裝模式；其他模式的檔案與使用者自訂內容仍受保護。已受影響的 manifest 可直接讀取，不需要手動刪除或修改。
 
-## 開發中內建離線版本（尚未發布）
+## v0.8.8 內建離線版本
 
 | 內容 | 內建版本 |
 | --- | --- |
@@ -113,7 +113,7 @@ v0.8.2 修正舊版移轉工作區解除安裝 Full 模式後，中央部署 man
 - **直接升級**：四模式依已安裝、內建及可取得的線上版本提供「升級安裝」，不必先解除安裝。GitHub 查詢受限或連線失敗時，仍可升級至較新的完整內建版本；保留使用者檔案與 Agent 設定，拒絕降版。
 - **統一管理入口**：每個模式保留一個管理入口，依版本提供升級安裝、修復或解除安裝。已是內建最新版但無法查詢線上版本時，會明確顯示線上最新版本尚未確認。
 - **隨時查看 Release**：所選模式的「查看 Release」可開啟官方最新發行頁，不受安裝狀態或 GitHub API 查詢限制影響。
-- **改善 Agents 操作**：套用或重設模型與推理強度後，保留 Agents 頁籤與查看模式。模型選單依序為 GPT-6.1 Sol、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna、GPT-5.6 Sol、GPT-5.6 Terra、GPT-5.6 Luna。
+- **改善 Agents 操作**：套用或重設模型與推理強度後，保留 Agents 頁籤與查看模式。
 - **改善 v0.8.0 工作區相容性**：正式舊版共用 Skills 不會被誤判為使用者修改；既有模式原始內容未變時，仍可設定 Agent 模型，不必先更新工作流程。
 - **同名受管理 Skills 共存**：同一路徑只保留一份，安裝、更新或修復時採用最後部署模式的原始來源內容。不同 Skills 根目錄各自保留；解除安裝時保留其他模式仍使用的檔案。
 - **改善版本查詢與通知**：分別顯示 GitHub 查詢限制、逾時、連線失敗及來源驗證失敗；受到限制時顯示可重試時間並共用等待時間。安裝重用有效的固定版本查詢結果，手動查詢不再被未完成的背景查詢誤判。更新通知不再占用部署操作。
@@ -136,7 +136,7 @@ Shared Skills v2.4.5 承接前版修正，更新 Web API／Aspire 測試範本�
 
 ## Full／Lite 模式
 
-以下截圖沿用 v0.8.0，供辨識查看模式與安裝狀態；v0.8.3 的版本資訊及操作按鈕以本文說明為準。
+以下 v0.8.0 截圖供辨識查看模式與安裝狀態。使用 v0.8.8 時，請依面板目前顯示的版本與操作按鈕執行。
 
 ![Codex Full 與 Lite 可同時安裝，目前查看模式與安裝狀態分開顯示](images/v0.8.0-codex-modes-overview.png)
 
@@ -144,13 +144,13 @@ Shared Skills v2.4.5 承接前版修正，更新 Web API／Aspire 測試範本�
 
 ## Codex Agent 模型設定
 
-Codex Full／Lite 的每個受管理 Agent 都可獨立選擇模型，選單依序為 GPT-6.1 Sol、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna、GPT-5.6 Sol、GPT-5.6 Terra、GPT-5.6 Luna，並搭配 Low、Medium、High、XHigh、Max 推理強度。未自訂 Agent 的選單預選 GPT-6 Sol；按「套用」後才會寫入，既有選擇仍保留。套用前會先唯讀檢查，確認無衝突後才寫入；Full 與 Lite 的選擇互相隔離。
+Codex Full／Lite 的 Agent 選單包含 GPT-6.3 Astra、GPT-6.2 Astra 和 GPT-6.2 Sol。採用來源預設時，下拉選單預選 GPT-6.2 Sol。已套用的選擇會保留，按「套用」才會寫入。Codex Lite v1.2.6 的 Author 與 Verifier 來源預設均為 `gpt-6.2-sol / medium`。 每個 Agent 可獨立選擇 Low、Medium、High、XHigh 或 Max。
 
 既有 v0.8.0 模式的原始內容未變時，升級 Extension 後仍可設定模型，不必先更新工作流程。原始內容的取得問題會顯示具體原因；執行環境診斷不會改寫 Agent 設定。
 
 ![Codex Lite 的 Agent 資產狀態與模型設定集中在同一卡片](images/v0.8.0-codex-lite-agent-settings.png)
 
-此截圖為 v0.8.0；v0.8.3 的模型順序與「套用」「重設」操作依下列說明，已不使用舊版的預覽確認流程。
+此為 v0.8.0 截圖。「套用」與「重設」請依下列步驟操作。
 
 Codex Full 的 16 個 Agents 依 Unit、Integration、Aspire、TUnit 排列；Codex Lite 顯示兩個 Unit Agents。套用、重設及背景更新後，保留目前捲動位置與已展開的 Agent 技術資訊。
 
@@ -185,13 +185,17 @@ Codex Full 的 16 個 Agents 依 Unit、Integration、Aspire、TUnit 排列；Co
 
 ## 使用方式
 
-請先從上方 v0.8.6 Release 下載 `dotnet-testing-agent-0.8.6.vsix`。
+準備 VS Code 1.85 以上、Node.js 18 以上，以及工作流程所需的 Claude Code 或 Codex CLI 和 .NET SDK。
 
-1. 安裝提供的 `dotnet-testing-agent-0.8.6.vsix`，完整重啟 VS Code。
-2. 開啟目標 workspace，從工具包側邊欄展開 Claude 或 Codex。
-3. 選擇 Full 或 Lite 並安裝需要的模式；四個模式可同時存在。
-4. 執行環境診斷。
-5. 若修改 Codex Agent 模型設定，套用後 Reload Window，並建立新的 Codex task。
+1. 下載最新版的 VSIX，在 VS Code 的擴充套件面板選擇 **Install from VSIX...**，安裝後完整重啟 VS Code。 [最新版 Release](https://github.com/kevintsengtw/dotnet-testing-agent-vscode-extensions/releases/latest) · [v0.8.8 安裝指南](docs/v0.8.8.md)
+2. 開啟目標工作區，在工具包側邊欄展開「Claude 模式」或「Codex 模式」，選擇要使用的 Full 或 Lite。首次使用時選擇「安裝」，已安裝的模式依面板提供的版本選擇「升級安裝」。
+3. **既有 Codex Lite 工作區**在安裝 v0.8.8 VSIX 後，從「Codex 模式 → Lite → 總覽」確認已安裝版本。低於 v1.2.6 時，先執行環境診斷，再選擇「升級安裝至 v1.2.6」。完成後確認版本並重新執行環境診斷。
+4. 如需設定 Codex Agent，從「Agents」逐一選擇模型與推理強度。按「套用」後執行 **Developer: Reload Window**，再開啟新的 Codex 對話。 [Codex Agent 模型設定](#codex-agent-模型設定)
+5. 從該模式的「預設提示詞」複製所需範本，貼到對應的 Claude Code 或 Codex 對話，填入工作區相對路徑與測試目標後送出。Codex Lite 的單元測試使用 `$dotnet-testing-lite-orchestrator-unit`。 [Unit 範例](samples/unit/practice/README.md#選擇操作範圍)
+
+Codex Lite 工作流程完成後，可開啟對話回覆列出的 `usage/result.html`。使用 GPT-6.3 Astra 且要查看 credits 試算時，請選擇「按 Standard 模式換算」。
+
+### 舊版工作區的升級補充
 
 從 v0.7.0 升級時，請先完整重啟 VS Code，再依面板提示對實際使用的 Claude Full、Codex Full 執行更新或重新初始化，完成後執行環境診斷。Extension 會以保守的 v0.7 exact-source reconciliation 核對既有 managed assets；發現使用者修改、缺檔或來源不符時會停止操作，不會採用未驗證的直接覆寫。Lite 不會自動安裝，需要時再個別安裝。
 
